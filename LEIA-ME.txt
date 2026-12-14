@@ -1,0 +1,36 @@
+GRAVADOR77 | Windows 10/11 | C# + FFmpeg
+========================================
+
+1. Extraia tudo em uma pasta. Abra Gravador77.bat.
+   Não exige Python, Visual Studio, OBS ou Xbox Game Bar.
+   O Windows PowerShell compila o C# usando o .NET Framework já instalado.
+
+2. Se FFmpeg não for encontrado, execute Instalar_FFmpeg.bat.
+   Ele baixa uma compilação Windows de FFmpeg, extrai em ffmpeg\bin
+   na pasta do projeto e atualiza o PATH de usuário. Não usa winget.
+   Também é possível usar ffmpeg.exe no PATH ou ao lado do BAT.
+   https://ffmpeg.org/download.html
+
+3. Escolha a tela, resolução, FPS, codificador e pasta.
+   A pasta sugerida é Videos\Gravacoes77 na pasta de Vídeos do Windows.
+   Para PC simples, comece com 720p, 30 FPS e codificador automático.
+   O aplicativo testa NVENC / Quick Sync / AMF e recorre a CPU H.264.
+
+4. F6 inicia a gravação, F7 finaliza. Funcionam com o jogo em foco
+   quando as teclas não estiverem reservadas por outro programa.
+
+5. A captura começa em MKV. Com a opção MP4 ligada, o programa tenta
+   remuxar para MP4 sem recodificar, removendo o MKV só após sucesso.
+   Reserve espaço temporário suficiente para ambos os arquivos.
+
+6. A lista de áudio usa dispositivos DirectShow: microfone ou Stereo
+   Mix/Mixagem Estéreo, se disponível. Sem esse dispositivo, esta
+   versão não grava automaticamente o áudio interno do computador.
+
+7. A captura grava o monitor visível escolhido; o jogo pode exigir
+   modo janela/sem bordas. A janela do Gravador77 minimiza ao iniciar.
+
+Os vídeos são salvos com nomes únicos, sem sobrescrever arquivos.
+Não faz streaming nem envia vídeos pela internet.
+FFmpeg é dependência externa e não é incluído no repositório.
+A compilação e a captura reais ainda precisam ser validadas no Windows.
